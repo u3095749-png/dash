@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/poppins-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/poppins-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/poppins-800.woff2') format('woff2');
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #0F172A;
+    background-color: #FFFFFF;
+  }
+}
+
+.font-sans {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+}
+
+.hero-rise-in {
+  animation: hero-rise-in 250ms ease-out both;
+}
+
+.hero-rise-in-delay-1 { animation-delay: 0ms; }
+.hero-rise-in-delay-2 { animation-delay: 20ms; }
+.hero-rise-in-delay-3 { animation-delay: 40ms; }
+.hero-rise-in-delay-4 { animation-delay: 60ms; }
+
+.mobile-menu-enter {
+  animation: mobile-menu-enter 180ms ease-out both;
+  transform-origin: top;
+}
+
+.below-fold-brands,
+.below-fold-products,
+.below-fold-promo,
+.below-fold-heritage,
+.below-fold-reviews {
+  content-visibility: auto;
+}
+
+.below-fold-brands { contain-intrinsic-size: 240px; }
+.below-fold-products { contain-intrinsic-size: 1000px; }
+.below-fold-promo { contain-intrinsic-size: 380px; }
+.below-fold-heritage { contain-intrinsic-size: 800px; }
+.below-fold-reviews { contain-intrinsic-size: 600px; }
+
+@media (min-width: 640px) {
+  .below-fold-brands { contain-intrinsic-size: 180px; }
+  .below-fold-products { contain-intrinsic-size: 800px; }
+  .below-fold-promo { contain-intrinsic-size: 340px; }
+  .below-fold-heritage { contain-intrinsic-size: 560px; }
+  .below-fold-reviews { contain-intrinsic-size: 500px; }
+}
+
+@media (min-width: 1024px) {
+  .below-fold-products { contain-intrinsic-size: 560px; }
+  .below-fold-heritage { contain-intrinsic-size: 500px; }
+  .below-fold-reviews { contain-intrinsic-size: 440px; }
+}
+
+@keyframes hero-rise-in {
+  from { opacity: 0.92; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mobile-menu-enter {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+:focus-visible {
+  outline: 2px solid #1264D8 !important;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

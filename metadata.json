@@ -1,0 +1,6 @@
+{
+  "name": "Chronos Luxury Watches",
+  "description": "A premium luxury watch e-commerce experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
